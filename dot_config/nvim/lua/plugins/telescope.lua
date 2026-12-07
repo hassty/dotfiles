@@ -9,7 +9,9 @@ return {
 		},
 		config = function()
 			local telescope = require("telescope")
+			local actions = require("telescope.actions")
 			local lga_actions = require("telescope-live-grep-args.actions")
+			local layout = require("telescope.actions.layout")
 
 			telescope.setup({
 				defaults = {
@@ -24,6 +26,18 @@ return {
 					},
 					preview = {
 						treesitter = true,
+					},
+					mappings = {
+						i = {
+							["<C-s>"] = actions.select_horizontal,
+							["<C-x>"] = false,
+							["<M-p>"] = layout.toggle_preview,
+						},
+						n = {
+							["<C-s>"] = actions.select_horizontal,
+							["<C-x>"] = false,
+							["<M-p>"] = layout.toggle_preview,
+						},
 					},
 				},
 				pickers = {
@@ -64,6 +78,7 @@ return {
 				end,
 				desc = "Find files (cwd)",
 			},
+			{ "<leader>ss", "<cmd>Telescope resume<cr>", desc = "Resume" },
 			{
 				"<leader>st",
 				function()
@@ -91,16 +106,27 @@ return {
 			{ "<leader>sp", "<cmd>Telescope projects<cr>", desc = "Search projects" },
 			{ "<leader>so", "<cmd>Telescope buffers<cr>", desc = "Search open buffers" },
 			{
+				"<leader>sb",
+				function()
+					require("telescope.builtin").live_grep({ grep_open_files = true })
+				end,
+				desc = "Search text in open buffers",
+			},
+			{
 				"<leader>s/",
 				"<cmd>Telescope current_buffer_fuzzy_find<cr>",
 				desc = "Search current buffer",
 			},
 			{ "<leader>sv", "<cmd>Telescope vim_options<cr>", desc = "Search vim options" },
+			{ "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "Search keymaps" },
 			{ "<leader>sd", "<cmd>Telescope diagnostics<cr>", desc = "Lsp diagnostics" },
 			{ "<leader>go", "<cmd>Telescope git_status<cr>", desc = "Git modified files" },
 			{ "<leader>gb", "<cmd>Telescope git_branches<cr>", desc = "Checkout branch" },
 			{ "<leader>gc", "<cmd>Telescope git_commits<cr>", desc = "Checkout commit" },
+			{ "<leader>sc", "<cmd>Telescope git_bcommits<cr>", desc = "Current file commits" },
+			{ "<leader>sC", "<cmd>Telescope git_bcommits_range<cr>", desc = "Current line commits" },
 			{ "grr", "<cmd>Telescope lsp_references<cr>", desc = "Lsp references" },
+			{ "gri", "<cmd>Telescope lsp_implementations<cr>", desc = "Lsp implementations" },
 			{ "gO", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Lsp document symbols" },
 			{ "<leader>li", "<cmd>Telescope lsp_incoming_calls<cr>", desc = "Lsp incoming calls" },
 			{ "<leader>lo", "<cmd>Telescope lsp_outgoing_calls<cr>", desc = "Lsp outgoing calls" },

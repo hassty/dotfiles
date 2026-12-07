@@ -13,6 +13,7 @@ return {
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 			go = { "goimports" },
 			elm = { "elm_format" },
+			c = { "clang-format" },
 		},
 	},
 }

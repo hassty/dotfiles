@@ -21,21 +21,21 @@ return {
 			vim.g.qs_max_chars = 150
 		end,
 	},
-	{
-		"j-hui/fidget.nvim",
-		event = "LspAttach",
-		enabled = true,
-		opts = {
-			progress = {
-				display = {
-					done_icon = "",
-				},
-			},
-			notification = {
-				window = { winblend = 0 },
-			},
-		},
-	},
+	-- {
+	-- 	"j-hui/fidget.nvim",
+	-- 	event = "LspAttach",
+	-- 	enabled = true,
+	-- 	opts = {
+	-- 		progress = {
+	-- 			display = {
+	-- 				done_icon = "",
+	-- 			},
+	-- 		},
+	-- 		notification = {
+	-- 			window = { winblend = 0 },
+	-- 		},
+	-- 	},
+	-- },
 	{
 		"stevearc/oil.nvim",
 		lazy = false,
@@ -45,18 +45,11 @@ return {
 		},
 		keys = {
 			{ "-", "<cmd>Oil<cr>" },
-			{ "<leader>e", "<cmd>topleft 30 vsplit | Oil<cr>", desc = "Browse files" },
 		},
 		-- Optional dependencies
 		dependencies = { "echasnovski/mini.icons" },
 		-- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
 		-- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
-	},
-	{
-		"mbbill/undotree",
-		keys = {
-			{ "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Toggle Undotree" },
-		},
 	},
 	{ "RRethy/vim-illuminate", event = "LspAttach" },
 	{ "powerman/ruscmd.nvim", opts = {} },

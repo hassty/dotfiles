@@ -1,0 +1,3 @@
+#!/bin/sh
+unset JAVA_HOME _JAVA_OPTIONS JDK_JAVA_OPTIONS
+exec /opt/android-studio/bin/studio "$@"

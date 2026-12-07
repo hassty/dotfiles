@@ -21,6 +21,7 @@ map("", "<leader>I", "I <C-g>U<Left>")
 map("", "<leader>,", "i, <C-g>U<Left><C-g>U<Left>")
 map("", "<leader>'", "i'', <C-g>U<Left><C-g>U<Left><C-g>U<Left>")
 map("", '<leader>"', 'i"", <C-g>U<Left><C-g>U<Left><C-g>U<Left>')
+map("", "Q", "gqq")
 
 map("", "<leader>w", "<cmd>silent write!<cr>", { desc = "Save" })
 map("", "<leader>W", "<cmd>silent wall!<cr>", { desc = "Save All" })
@@ -29,8 +30,11 @@ map("", "<leader><Tab>", "<C-^>", { desc = "Alternate file" })
 
 map({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to clipboard" })
 map({ "n", "v" }, "<leader>Y", '"+y$', { desc = "Copy to clipboard (until line end)" })
+map({ "n", "v" }, "<leader>d", '"+d', { desc = "Cut to clipboard" })
+map({ "n", "v" }, "<leader>D", '"+d$', { desc = "Cut to clipboard (until line end)" })
 map({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from clipboard" })
 map("", "<leader>dy", "<cmd>let @+=expand('%:t').':'.line('.')<cr>", { desc = "Copy current position" })
+map("", "<leader>df", "<cmd>let @+=expand('%:.')<cr>", { desc = "Copy file name" })
 
 -- keeping it centered
 map("n", "n", "nzzzv")
@@ -79,3 +83,7 @@ map("v", "<M-=>", 's<C-R>=<C-R>"<CR><ESC>')
 
 map("n", "<leader>rs", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace selected text" })
 map("v", "<leader>rs", [["hy:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace selected text" })
+
+-- map("", "<C-[>", function()
+-- 	vim.lsp.buf.definition({ reuse_win = true })
+-- end)

@@ -7,6 +7,7 @@ autocmd({ "BufEnter" }, {
 	callback = function()
 		vim.opt.formatoptions:remove({ "c", "r", "o" })
 		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+		vim.opt.cindent = false
 	end,
 })
 
@@ -29,6 +30,15 @@ autocmd("TextYankPost", {
 	pattern = "*",
 	callback = function()
 		vim.highlight.on_yank({ higroup = "Visual", timeout = 200 })
+	end,
+})
+
+autocmd("BufWritePre", {
+	pattern = { "*.lua", "*.py", "*.js", "*.ts", "*.go", "*.rs", "*.c", "*.cpp", "*.java" },
+	callback = function()
+		local save_cursor = vim.fn.getpos(".")
+		vim.cmd([[%s/\s\+$//e]])
+		vim.fn.setpos(".", save_cursor)
 	end,
 })
 

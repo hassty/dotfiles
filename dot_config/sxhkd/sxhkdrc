@@ -13,20 +13,23 @@ Pause
 XF86Display
     toggle-touchpad
 
-super+colon
-    passmenu
+super+shift+p
+    passmenu --type
 
-super+alt+i
+super+shift+l
     lock
 
-super+l
+super+y
     this-month
 
-super+j
-    battery-status
+super+shift+c
+    xcolor --preview-size 100 --selection clipboard
 
 super+{BackSpace,grave}
     dunstctl {close-all,history-pop}
+
+super+a
+    links
 
 super+F2
     toggle-notifications

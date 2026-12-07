@@ -1,0 +1,12 @@
+#!/bin/sh
+
+input="$*"
+
+FROM="pl"
+TO="ru"
+
+if [ "$TERM" = "linux" ]; then
+    notify-send "$input" "$(trans -b -j "$FROM":"$TO" -show-original n -show-original-phonetics n -show-translation-phonetics n -show-prompt-message n -show-languages n -no-ansi "$input")"
+else
+    trans "$FROM":"$TO" -j "$input"
+fi

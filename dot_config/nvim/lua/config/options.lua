@@ -30,12 +30,16 @@ vim.o.winborder = "rounded"
 vim.o.pumblend = 20
 -- vim.o.winblend = 20
 vim.o.pumheight = 15
+vim.g.c_syntax_for_h = 1
+vim.o.cmdheight = 0
+vim.o.modeline = false
 
 vim.o.inccommand = "split"
 
 vim.opt.title = true
-vim.opt.titlestring = '%F - nvim'
+vim.opt.titlestring = "%F - nvim"
 
 vim.opt.completeopt = { "menuone", "popup", "noselect", "fuzzy" }
 vim.opt.wildignore = { "*.a", "*.o", "*.so", "*.pyc", ".git", "*.pdf" }
-vim.opt.shortmess:append("c")
+vim.opt.shortmess:append("cI")
+vim.opt.fillchars:append({ diff = "╱" })

@@ -1,4 +1,4 @@
 #!/bin/sh
 
-export PATH=~/repos/rofi-network-manager:$PATH
-export BROWSER=firefox
+export PATH=~/repos/rofi-network-manager:"$PATH"
+export BROWSER=zen-browser

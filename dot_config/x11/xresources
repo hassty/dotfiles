@@ -42,13 +42,13 @@ dwm.normbgcolor     : black
 dwm.normbordercolor : black
 dwm.normfgcolor     : accent
 dwm.selbgcolor      : accent
-dwm.selbordercolor  : #1e1e2e
+dwm.selbordercolor  : accent
 dwm.selfgcolor      : black
 dwm.borderpx        : 2
-dwm.gappih          : 10
-dwm.gappiv          : 10
-dwm.gappoh          : 11
-dwm.gappov          : 11
+dwm.gappih          : 0
+dwm.gappiv          : 0
+dwm.gappoh          : 0
+dwm.gappov          : 0
 dwm.smartgaps       : 1
 
 dmenu.normfgcolor : accent

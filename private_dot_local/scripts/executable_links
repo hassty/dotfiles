@@ -1,0 +1,6 @@
+#!/bin/sh
+
+FILE="$XDG_DATA_HOME/links.csv"
+
+grep -v '^\s*$' "$FILE" | cut -d',' -f1 | dmenu -i -l 30 | \
+    xargs -I {} grep "{}" "$FILE" | cut -d',' -f2 | xargs xdotool type --delay 1

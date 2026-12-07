@@ -11,7 +11,7 @@
 [delta]
     navigate = true
     side-by-side = true
-    syntax-theme = Nord
+    syntax-theme = ansi
 
 [merge]
     conflictstyle = diff3
@@ -23,5 +23,10 @@
     defaultBranch = master
 
 [ghq]
+    root = ~/projects
     root = ~/repos
-    root = ~/development
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

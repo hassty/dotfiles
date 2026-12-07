@@ -25,4 +25,4 @@ case $BUTTON in
     6) "$TERMINAL" -e "$EDITOR" "$0" ;;
 esac
 
-date +"$icon %R"
+date +"📅 %a %d $icon %R"

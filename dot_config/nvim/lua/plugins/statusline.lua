@@ -9,7 +9,7 @@ local filename = {
 	symbols = {
 		modified = "", -- Text to show when the file is modified.
 		readonly = " -", -- Text to show when the file is non-modifiable or readonly.
-		unnamed = "[No Name]", -- Text to show for unnamed buffers.
+		unnamed = "[no name]", -- Text to show for unnamed buffers.
 	},
 }
 
@@ -46,24 +46,31 @@ local filetype = {
 
 local location = {
 	"location",
-	padding = 0,
+	padding = 1,
 }
 
 return {
 	"nvim-lualine/lualine.nvim",
 	opts = {
+		options = {
+			component_separators = { left = "╱", right = "╱" },
+			section_separators = { left = "", right = "" },
+			theme = (function()
+				local theme = require("lualine.themes.tokyonight-moon")
+				theme.normal.c.bg = "none"
+				theme.inactive.c.bg = "none"
+				return theme
+			end)(),
+		},
 		sections = {
 			lualine_a = { "root_dir" },
 			lualine_b = { "branch" },
 			lualine_c = {
-				{
-					"diagnostics",
-				},
 				filename,
 			},
-			lualine_x = { "diff", encoding },
+			lualine_x = { "diagnostics", "diff", encoding },
 			lualine_y = { fileformat, filetype },
-			lualine_z = { location, "%-3L%<" },
+			lualine_z = { "selectioncount", "searchcount", location, "%-3L%<" },
 		},
 	},
 }

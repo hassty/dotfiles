@@ -1,2 +1,2 @@
 CompileFlags:
-  Add: [-Wall, -Wextra, -std=c++17]
+  Add: [-Wall, -Wextra]

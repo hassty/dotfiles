@@ -1,0 +1,3 @@
+#!/bin/sh
+unset JAVA_HOME _JAVA_OPTIONS JDK_JAVA_OPTIONS
+exec "$HOME"/Android/Sdk/cmdline-tools/latest/bin/android --no-metrics "$@"

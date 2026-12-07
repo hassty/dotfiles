@@ -17,6 +17,13 @@ local setup_formatting = function(client, buf)
 		return
 	end
 	local ok, conform = pcall(require, "conform")
+	if ok then
+		conform.setup({
+			formatters_by_ft = {
+				go = { "goimports", stop_after_first = true },
+			},
+		})
+	end
 	local fmt = ok and conform or vim.lsp.buf
 
 	local format = function()
@@ -52,7 +59,7 @@ local setup_formatting = function(client, buf)
 end
 
 local setup_inlay_hints = function(client, buf)
-	vim.lsp.inlay_hint.enable()
+	-- vim.lsp.inlay_hint.enable()
 	map("", "<leader>lh", function()
 		vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 	end, { desc = "Toggle inlay hints", buffer = buf })
@@ -111,8 +118,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 
 		-- if client:supports_method('textDocument/completion') then
-		--   setup_completion(client, args.buf)
+		--     setup_completion(client, args.buf)
 		-- end
+
+		map("n", "<leader>ll", function()
+			local bufnr = vim.api.nvim_get_current_buf()
+			local clients = vim.lsp.get_clients({ bufnr = bufnr })
+
+			if #clients == 0 then
+				vim.cmd("LspStart") -- or vim.lsp.start() if you have config ready
+				vim.notify("LSP → ON", vim.log.levels.INFO)
+			else
+				vim.lsp.stop_client(clients) -- stops all clients attached to current buffer
+				vim.notify("LSP → OFF", vim.log.levels.WARN)
+			end
+		end, { desc = "Toggle LSP", buffer = args.buf })
 
 		if client:supports_method("textDocument/formatting") then
 			setup_formatting(client, args.buf)

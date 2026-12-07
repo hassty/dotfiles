@@ -443,6 +443,10 @@
     appname = "volume"
     history_ignore = yes
 
+[trans]
+    appname = "trans"
+    alignment = left
+
 #[skip-display]
 #    # This notification will not be displayed, but will be included in the history
 #    summary = "foobar"

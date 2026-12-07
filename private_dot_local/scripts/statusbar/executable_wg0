@@ -1,0 +1,3 @@
+#!/bin/sh
+
+ip r | grep -qw 'wg0' >/dev/null && echo "🔒 wg0"

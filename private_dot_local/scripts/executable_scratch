@@ -1,0 +1,8 @@
+#!/bin/sh
+
+tmux new-session -s scratch \
+    \; set-option status off \
+    \; send-keys -t 1 vtmp C-m \
+    \; new-window \
+    \; send-keys -t 2 ppy C-m C-l \
+    \; new-window
